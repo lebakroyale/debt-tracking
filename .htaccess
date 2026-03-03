@@ -1,0 +1,22 @@
+# Debt Tracker .htaccess
+Options -Indexes
+DirectoryIndex index.php
+
+# Proteksi folder sensitif
+<FilesMatch "\.(inc|sql|log|ini)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Redirect jika akses langsung ke folder includes, config, api, uploads
+    RewriteRule ^(includes|config|api|vendor)/ - [F,L]
+</IfModule>
+
+# Batasi akses ke folder uploads (hanya file gambar/pdf yang bisa diakses)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(jpg|jpeg|png|gif|pdf)$">
+        Header set Content-Disposition "inline"
+    </FilesMatch>
+</IfModule>
